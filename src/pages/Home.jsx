@@ -2,15 +2,22 @@
 
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
+import { Link } from 'react-router-dom';
+import { loginSuccess, logout } from '../features/auth/authSlice';
 
 const Home = () => {
-  const isAuthenticated = useSelector((state) => state.auth?.isAuthenticated || false);
+  // derive authentication from auth.status
+  const isAuthenticated = useSelector((state) => state.auth?.status === 'authenticated');
+  // debug logs removed
   const dispatch = useDispatch();
 
   const handleAuthToggle = () => {
-    dispatch({
-      type: isAuthenticated ? 'auth/LOGOUT' : 'auth/LOGIN',
-    });
+    if (isAuthenticated) {
+      dispatch(logout());
+    } else {
+      // example payload — replace with real login flow
+      dispatch(loginSuccess({ user: { name: 'Demo User' }, token: 'demo-token' }));
+    }
   };
 
   const features = [
@@ -56,20 +63,21 @@ const Home = () => {
               <i className="fa-solid fa-microphone text-2xl text-neutral-800"></i>
               <span className="text-xl font-semibold text-neutral-900">SpeakAI</span>
             </div>
-            <nav className="hidden md:flex items-center space-x-6">
-              <a href="#features" className="text-neutral-700 hover:text-neutral-900 transition">
-                Features
-              </a>
-              <a href="#pricing" className="text-neutral-700 hover:text-neutral-900 transition">
-                Pricing
-              </a>
-              <a href="#about" className="text-neutral-700 hover:text-neutral-900 transition">
-                About
-              </a>
-              <a href="#support" className="text-neutral-700 hover:text-neutral-900 transition">
-                Support
-              </a>
-            </nav>
+              <nav className="hidden md:flex items-center space-x-6">
+              
+                <Link to="/dashboard" className="text-neutral-700 hover:text-neutral-900 transition">
+                  Dashboard
+                </Link>
+                <Link to="/practice" className="text-neutral-700 hover:text-neutral-900 transition">
+                  Practice
+                </Link>
+                <Link to="/dashboard" className="text-neutral-700 hover:text-neutral-900 transition">
+                  Progress
+                </Link>
+                <Link to="/vocabulary" className="text-neutral-700 hover:text-neutral-900 transition">
+                  Library
+                </Link>
+              </nav>
           </div>
           <div className="flex items-center space-x-4">
             <button
@@ -163,18 +171,18 @@ const Home = () => {
                   <div className="bg-white rounded-lg p-4">
                     <h4 className="text-neutral-900 font-semibold mb-3">Quick Actions</h4>
                     <div className="space-y-2">
-                      <button className="w-full text-left p-3 bg-neutral-50 rounded border hover:bg-neutral-100 transition flex items-center">
+                      <Link to="/practice" className="w-full text-left p-3 bg-neutral-50 rounded border hover:bg-neutral-100 transition flex items-center">
                         <i className="fa-solid fa-microphone mr-3"></i>
                         Start Practice
-                      </button>
-                      <button className="w-full text-left p-3 bg-neutral-50 rounded border hover:bg-neutral-100 transition flex items-center">
+                      </Link>
+                      <Link to="/dashboard#progress" className="w-full text-left p-3 bg-neutral-50 rounded border hover:bg-neutral-100 transition flex items-center">
                         <i className="fa-solid fa-chart-bar mr-3"></i>
                         View Progress
-                      </button>
-                      <button className="w-full text-left p-3 bg-neutral-50 rounded border hover:bg-neutral-100 transition flex items-center">
+                      </Link>
+                      <Link to="/vocabulary" className="w-full text-left p-3 bg-neutral-50 rounded border hover:bg-neutral-100 transition flex items-center">
                         <i className="fa-solid fa-book mr-3"></i>
                         Word Library
-                      </button>
+                      </Link>
                     </div>
                   </div>
 

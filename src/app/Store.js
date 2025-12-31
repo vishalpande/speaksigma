@@ -1,11 +1,14 @@
-// src/store.js
 import { configureStore } from '@reduxjs/toolkit';
+import authReducer from '../features/auth/authSlice';
+import feedbackReducer from '../features/feedback/feedbackSlice';
+import speechReducer from '../features/speech/speechSlice';
 
-// You can add real reducers later (e.g., auth, user, progress)
-// For now, an empty reducer is fine to make it compile
 const store = configureStore({
-  reducer: {},
-  // Optional: middleware, devTools, etc. (defaults are good)
+  reducer: {
+    auth: authReducer,
+    feedback: feedbackReducer,
+    speech: speechReducer,
+  },
 });
 
 export default store;

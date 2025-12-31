@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Provider } from 'react-redux';
 
 // Import all your page components
 import Home from './pages/Home';
@@ -17,30 +16,24 @@ import Settings from './pages/Settings';
 
 const App = () => {
   return (
-    <Provider store={store}>
-      <Router>
-        <Routes>
-          {/* Public Route - Landing Page */}
-          <Route element={<></>}>
-            <Route path="/" element={<Home />} />
-          </Route>
+    <Router>
+      <Routes>
+        {/* Public Route - Landing Page */}
+        <Route path="/" element={<Home />} />
 
-          {/* Authenticated Routes - With shared header/footer */}
-          <Route element={<></>}>
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/practice" element={<Practice />} />
-            <Route path="/pronunciation" element={<PronunciationPractice />} />
-            <Route path="/vocabulary" element={<Vocabulary />} />
-            <Route path="/topics" element={<TopicGenerator />} />
-            <Route path="/accent" element={<AccentSelection />} />
-            <Route path="/settings" element={<Settings />} />
-          </Route>
+        {/* Authenticated Routes */}
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/practice" element={<Practice />} />
+        <Route path="/pronunciation" element={<PronunciationPractice />} />
+        <Route path="/vocabulary" element={<Vocabulary />} />
+        <Route path="/topics" element={<TopicGenerator />} />
+        <Route path="/accent" element={<AccentSelection />} />
+        <Route path="/settings" element={<Settings />} />
 
-          {/* Fallback */}
-          <Route path="*" element={<Home />} />
-        </Routes>
-      </Router>
-    </Provider>
+        {/* Fallback */}
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </Router>
   );
 };
 

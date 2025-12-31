@@ -243,7 +243,7 @@ const Dashboard = () => {
               <div key={section}>
                 <h4 className="font-semibold text-neutral-900 mb-3">{section}</h4>
                 <ul className="space-y-2 text-sm text-neutral-600">
-                  <li><a href="#" className="hover:text-neutral-900 transition">Features</a></li>
+                  <li><a href="#" className="hover:text-neutral-900 transition"></a></li>
                   <li><a href="#" className="hover:text-neutral-900 transition">Pricing</a></li>
                   <li><a href="#" className="hover:text-neutral-900 transition">API</a></li>
                 </ul>
